@@ -1,0 +1,10 @@
+CREATE TABLE `data_light` (`id` INT NOT NULL AUTO_INCREMENT , `value` BIGINT NOT NULL , `hole_id` BIGINT NOT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+CREATE TABLE `alert_light` (`id` BIGINT NOT NULL AUTO_INCREMENT , `value` INT NOT NULL , `max_value` TINYINT NULL DEFAULT NULL , `min_value` TINYINT NULL DEFAULT NULL , `created_at` INT NULL DEFAULT NULL , `updated_at` INT NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `alert_light` CHANGE `created_at` `created_at` DATETIME NULL DEFAULT NULL, CHANGE `updated_at` `updated_at` DATETIME NULL DEFAULT NULL;
+ALTER TABLE `alert_light` CHANGE `max_value` `max_value` TINYINT NULL DEFAULT '0' COMMENT 'اگر مقدار یک باشد هشدار بالای شدت نور', CHANGE `min_value` `min_value` TINYINT(1) NULL DEFAULT '0' COMMENT 'اگر مقدار یک باشد هشدار پایین شدت نور';
+ALTER TABLE `alert_light` CHANGE `min_value` `min_value` TINYINT NULL DEFAULT '0' COMMENT 'اگر مقدار یک باشد هشدار پایین شدت نور';
+ALTER TABLE `alert_light` ADD `hole_id` BIGINT NOT NULL AFTER `value`;
+CREATE TABLE `data_pressure` (`id` BIGINT NOT NULL AUTO_INCREMENT , `hole_id` BIGINT NOT NULL , `value` BIGINT NOT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+CREATE TABLE `alert_pressure` (`id` BIGINT NOT NULL AUTO_INCREMENT , `hole_id` BIGINT NOT NULL , `max_value` TINYINT NOT NULL DEFAULT '0' COMMENT 'اگر مقدار یک باشد هشدار بالای فشار هوا ' , `min_value` TINYINT NOT NULL DEFAULT '0' COMMENT 'اگر مقدار یک باشد هشدار پایین فشار هوا ' , `value` INT NOT NULL COMMENT 'واحد سنجش هکتوپاسکال' , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `alert_light` CHANGE `value` `value` BIGINT NOT NULL;
+ALTER TABLE `alert_pressure` CHANGE `value` `value` BIGINT NOT NULL COMMENT 'واحد سنجش هکتوپاسکال';

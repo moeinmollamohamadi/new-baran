@@ -1,0 +1,2 @@
+ALTER TABLE `holes` CHANGE `Quality` `Quality` VARCHAR(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci NULL DEFAULT NULL COMMENT 'کیفیت';
+ALTER TABLE `devices_soilmoisture` ADD `vip` TINYINT NOT NULL DEFAULT '0' AFTER `type_id`;

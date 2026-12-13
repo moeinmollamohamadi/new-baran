@@ -1,0 +1,1 @@
+ALTER TABLE `product_grow_levels` ADD `state` TINYINT NULL DEFAULT NULL AFTER `services`;

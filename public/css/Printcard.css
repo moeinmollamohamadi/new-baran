@@ -1,0 +1,14 @@
+#print_div {
+    width: 1200px;
+    height: auto;
+}
+
+.M {
+    margin-top: 9px;
+}
+
+.jumbotron {
+    border-bottom: solid #00729c;
+    border-right: solid #00729c;
+    padding: 5px;
+}

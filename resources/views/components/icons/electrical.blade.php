@@ -1,0 +1,10 @@
+<svg {{ $attributes }} xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+     focusable="false" width="1em" height="1em"
+     style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);"
+     preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16">
+    <g fill="currentColor">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M7.414 1.56L8.312 1h3.294l.818 1.575L10.236 6h1.781l.72 1.695L5.618 15l-1.602-1.163L6.119 10H4.898L4 8.56l3.414-7zM7.78 9L4.9 14.305L12.018 7H8.312l3.294-5H8.312L4.898 9H7.78z"/>
+    </g>
+    <rect x="0" y="0" width="16" height="16" fill="rgba(0, 0, 0, 0)"/>
+</svg>

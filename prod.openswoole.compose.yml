@@ -1,0 +1,18 @@
+version: '3'
+volumes:
+  parsa-v2-storage:
+services:
+  backend:
+    build:
+      context: ./
+      dockerfile: docker/swoole/prod.openswoole.Dockerfile
+    image: baran-openswoole
+    restart: unless-stopped
+    network_mode: bridge
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - 'parsa-v2-storage:/app/storage'

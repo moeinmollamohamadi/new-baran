@@ -1,0 +1,41 @@
+services:
+  composer:
+    build:
+      context: docker/prod
+      dockerfile: Dockerfile
+    volumes:
+      - '.:/app'
+    entrypoint: "composer install"
+
+  server:
+    build:
+      context: docker/prod
+      dockerfile: Dockerfile
+    ports:
+      - '8000:8000'
+    volumes:
+      - '.:/app'
+    entrypoint: "php artisan serve"
+    network_mode: host
+    depends_on:
+      - mysql
+      - composer
+
+  mysql:
+    image: mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=password
+    volumes:
+      - './mysql:/var/lib/mysql'
+    network_mode: host
+
+  phpmyadmin:
+    image: phpmyadmin
+    environment:
+      - PMA_USER=root
+      - PMA_PASSWORD=password
+      - PMA_HOST=localhost:3306
+      - APACHE_PORT=8090
+    network_mode: host
+    depends_on:
+      - mysql

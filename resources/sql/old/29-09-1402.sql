@@ -1,0 +1,13 @@
+CREATE TABLE `devices_soilmoisture` (`id` INT NOT NULL AUTO_INCREMENT , `hole_id` INT NOT NULL , `name` VARCHAR(255) NOT NULL , `piece_id` INT NOT NULL , `rotobat_id` INT NOT NULL , `gps` INT NULL DEFAULT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NOT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `device_types` ADD `rotobat_soil` INT NULL DEFAULT NULL AFTER `Jahat_Baad`;
+ALTER TABLE `device_types` CHANGE `rotobat_soil` `rotobat_soil` TINYINT NULL DEFAULT NULL;
+INSERT INTO `device_types` (`id`, `name`, `mode`, `Rele1`, `Rele2`, `PIR`, `Solar`, `Wind`, `Gps`, `SHT800`, `Jahat_Baad`, `rotobat_soil`, `Baran_Sanj`, `created_at`, `updated_at`) VALUES (NULL, 'kav.8.1.1', '100', '0', '0', '0', '0', '0', '0', '0', '0', '1', '0', NULL, NULL), (NULL, 'kav.8.1.2', '100', '0', '0', '0', '0', '0', '0', '0', '0', '1', '0', NULL, NULL)
+ALTER TABLE `devices_soilmoisture` ADD `Lat` DECIMAL(15,12) NULL DEFAULT NULL AFTER `gps`, ADD `Lan` DECIMAL(15,12) NULL DEFAULT NULL AFTER `Lat`, ADD `utmx` INT NULL DEFAULT NULL AFTER `Lan`, ADD `utmy` INT NULL DEFAULT NULL AFTER `utmx`, ADD `zone` VARCHAR(4) CHARACTER SET utf8mb3 COLLATE utf8mb3_persian_ci NULL DEFAULT NULL AFTER `utmy`;
+ALTER TABLE `devices_soilmoisture` CHANGE `gps` `is_startup` TINYINT NULL DEFAULT '1' COMMENT 'اگر یک نباشد امکان ارسال کامند وجود ندارد قبل از ارسال کامند باید چک شود و قبل از ریست باید صفر شود و بعد از آماده به کار شدن یک می شود ';
+ALTER TABLE `devices_soilmoisture` CHANGE `rotobat_id` `type_id` INT NOT NULL COMMENT 'ایدی نوع دستگاه مشخص میشود';
+ALTER TABLE `devices_soilmoisture` ADD `sim_number` VARCHAR(11) NULL DEFAULT NULL AFTER `is_startup`, ADD `sim_charge` BIGINT NULL DEFAULT NULL AFTER `sim_number`, ADD `place` INT NULL DEFAULT NULL COMMENT 'موقعیت دستگاه' AFTER `sim_charge`, ADD `Installation_date` DATETIME NULL DEFAULT NULL AFTER `place`;
+ALTER TABLE `devices_soilmoisture` ADD `is_configed` TINYINT NULL DEFAULT NULL COMMENT 'ایا دستگاه کانفیگ شده است؟ ' AFTER `is_startup`;
+ALTER TABLE `devices_soilmoisture` CHANGE `Installation_date` `Installation_date` DATE NULL DEFAULT NULL;
+CREATE TABLE `alert_soil_moisture` (`id` INT NOT NULL AUTO_INCREMENT , `soil_moisture_id` INT NOT NULL , `value` INT NOT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `alert_soil_moisture` CHANGE `soil_moisture_id` `sensor_id` INT NOT NULL;
+ALTER TABLE `devices_soilmoisture` ADD `serial_number` VARCHAR(200) NULL DEFAULT NULL AFTER `place`;

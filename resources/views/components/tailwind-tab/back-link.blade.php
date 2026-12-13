@@ -1,0 +1,17 @@
+@props(['url'])
+<a
+        href="{{ $url }}"
+        class="flex-shrink-0 text-gray-600 border-gray-100 pt-2 pb-4 px-4 mt-2 block hover:text-blue-500 focus:outline-none">
+    <svg class="w-6 h-6" stroke="currentColor" xmlns="http://www.w3.org/2000/svg"
+         aria-hidden="true" focusable="false" width="1em"
+         height="1em"
+         style="-ms-transform: rotate(360deg); -webkit-transform: rotate(360deg); transform: rotate(360deg);"
+         preserveAspectRatio="xMidYMid meet" viewBox="0 0 16 16">
+        <g fill="#626262">
+            <path fill-rule="evenodd"
+                  d="M10.146 4.646a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L12.793 8l-2.647-2.646a.5.5 0 0 1 0-.708z"/>
+            <path fill-rule="evenodd"
+                  d="M2 8a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 8z"/>
+        </g>
+    </svg>
+</a>

@@ -1,0 +1,7 @@
+DELETE FROM `devices_control_pump`;
+ALTER TABLE `data_control_pump` CHANGE `status` `status` TINYINT NOT NULL COMMENT 'وضعیت موتور پمپ صفر یعنی خاموش و یک یعنی روشن';
+ALTER TABLE `data_control_pump` CHANGE `v1` `v1` INT NOT NULL COMMENT 'وضعیت ولتاژ1 بین 0تا300', CHANGE `v2` `v2` INT NOT NULL COMMENT 'وضعیت ولتاژ2 بین 0تا300', CHANGE `v3` `v3` INT NOT NULL COMMENT 'وضعیت ولتاژ3 بین 0تا300';
+ALTER TABLE `data_control_pump` ADD `power` TINYINT NULL DEFAULT NULL COMMENT 'برق چاه ،یک یعنی وصل و صفر یعنی قطع' AFTER `status`, ADD `anten` TINYINT NOT NULL COMMENT 'وضعیت انتن دهی که صفریعنی ضعیف و یک یعنی قوی' AFTER `power`, ADD `sharg_sim` TINYINT NULL DEFAULT NULL COMMENT 'شارژ سیمکارت ،،که صفر یعنی زیر30درصد و یک یعنی بالای 30درصد' AFTER `anten`, ADD `rel1` TINYINT NULL DEFAULT NULL COMMENT 'وضعیت قطع یا وصل بودن رله شماره یک' AFTER `sharg_sim`, ADD `rel2` TINYINT NULL DEFAULT NULL COMMENT 'وضعیت قطع یا وصل بودن رله شماره دو' AFTER `rel1`, ADD `rel3` TINYINT NULL DEFAULT NULL COMMENT 'وضعیت قطع یا وصل بودن رله شماره سه' AFTER `rel2`, ADD `rel4` TINYINT NULL DEFAULT NULL COMMENT 'وضعیت قطع یا وصل بودن رله شماره چهار' AFTER `rel3`;
+ALTER TABLE `data_control_pump` ADD `device_id` INT NOT NULL COMMENT 'ایدی دستگاه' AFTER `id`;
+ALTER TABLE `data_control_pump` CHANGE `sharg_sim` `sharg_sim` TINYINT NULL DEFAULT NULL COMMENT 'شارژ سیمکارت ،که صفر یعنی زیر30درصد و یک یعنی بالای 30درصد';
+ALTER TABLE `data_control_pump` CHANGE `anten` `anten` TINYINT NULL DEFAULT NULL COMMENT 'وضعیت انتن دهی که صفریعنی ضعیف و یک یعنی قوی';

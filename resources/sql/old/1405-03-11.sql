@@ -1,0 +1,13 @@
+CREATE TABLE `device_tracker` (`id` INT NOT NULL AUTO_INCREMENT , `mobile` VARCHAR(11) CHARACTER SET utf16 COLLATE utf16_persian_ci NOT NULL , `name` VARCHAR(500) NULL DEFAULT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+CREATE TABLE `owners_tracker` (`id` BIGINT NOT NULL , `device_id` BIGINT NOT NULL , `owner_id` BIGINT NOT NULL , `updated_at` DATETIME NOT NULL , `created_at` DATETIME NOT NULL ) ENGINE = InnoDB;
+CREATE TABLE `data_tracker` (`id` BIGINT NOT NULL AUTO_INCREMENT , `sim_charge` INT NULL DEFAULT NULL COMMENT 'شارژباتری' , `lat` DECIMAL(15,12) NOT NULL , `lon` DECIMAL(15,12) NOT NULL , `speed_kmh` DECIMAL(5,2) NULL DEFAULT NULL COMMENT 'سرعت بر حسب km/h' , `external_power` TINYINT NULL DEFAULT NULL COMMENT '1=وصل، 0=قطع' , `altitude_m` DECIMAL(8,2) NOT NULL COMMENT 'ارتفاع بر حسب متر' , `gps_signal` INT NULL DEFAULT NULL COMMENT 'قدرت سیگنال انتن دهی' , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `data_tracker` CHANGE `gps_signal` `anten` INT NULL DEFAULT NULL COMMENT 'قدرت سیگنال انتن دهی';
+ALTER TABLE `data_tracker` ADD `status` TINYINT NULL DEFAULT NULL COMMENT 'موتور\r\nروشن=1،خاموش=0\r\n' AFTER `external_power`;
+ALTER TABLE `data_tracker` CHANGE `external_power` `power` TINYINT NULL DEFAULT NULL COMMENT 'برق\r\n1=وصل، 0=قطع';
+ALTER TABLE `data_tracker` ADD `device_id` BIGINT NOT NULL COMMENT 'ایدی دستگاه' AFTER `id`;
+ALTER TABLE `device_tracker` ADD `is_configed` TINYINT NULL DEFAULT NULL COMMENT 'کانفیگ شده =1،کانفیگ نشده =0' AFTER `mobile`, ADD `installation_date` DATETIME NULL DEFAULT NULL COMMENT 'تاریخ نصب' AFTER `is_configed`;
+ALTER TABLE `device_tracker` ADD `serial_number` VARCHAR(7) CHARACTER SET utf16 COLLATE utf16_persian_ci NULL DEFAULT NULL AFTER `name`;
+ALTER TABLE `device_tracker` CHANGE `mobile` `mobile` VARCHAR(20) CHARACTER SET utf16 COLLATE utf16_persian_ci NOT NULL;
+ALTER TABLE `owners_tracker` CHANGE `owner_id` `user_id` BIGINT NOT NULL;
+ALTER TABLE `owners_tracker` CHANGE `id` `id` BIGINT NOT NULL AUTO_INCREMENT, add PRIMARY KEY (`id`);
+RENAME TABLE `baran`.`owners_tracker` TO `baran`.`users_tracker`;

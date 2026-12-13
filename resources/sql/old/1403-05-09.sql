@@ -1,0 +1,3 @@
+ALTER TABLE `ab_pieces` ADD `is_defulat` TINYINT NOT NULL DEFAULT '0' AFTER `time`;
+CREATE TABLE `hole_wind_direction` (`id` INT NOT NULL AUTO_INCREMENT , `value` BIGINT NOT NULL , `hole_id` BIGINT NOT NULL , `updated_at` DATETIME NULL DEFAULT NULL , `created_at` DATETIME NULL DEFAULT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+ALTER TABLE `hole_wind_direction` CHANGE `value` `value` FLOAT NOT NULL;

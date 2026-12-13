@@ -1,0 +1,1 @@
+ALTER TABLE `owners` CHANGE `Habbeh` `Habbeh` DOUBLE NOT NULL DEFAULT '0';

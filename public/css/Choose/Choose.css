@@ -1,0 +1,149 @@
+body {
+    font-size: 18px;
+    text-align: center;
+    background-color: #161a1d;
+}
+
+hr {
+    color: #2D2D2D;
+    background-color: #2D2D2D;
+}
+
+.MyPanel {
+    text-align: center
+}
+
+.jumbotron {
+    background-color: white;
+    margin: 0;
+    border-radius: 15px;
+    justify-content: center;
+}
+
+.jumbotron2 {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin: 0;
+    background-color: white;
+}
+
+.MyBttn {
+    color: whitesmoke;
+    text-decoration: none;
+    text-align: center;
+    height: 30px;
+    padding-right: 20px;
+    padding-left: 20px;
+}
+
+
+@media screen and (min-width: 300px) {
+    .MyMargin {
+        width: 100%;
+        height: 50px;
+    }
+
+    a {
+        font-size: 15px;
+    }
+
+    span {
+        font-size: 20px;
+    }
+
+    .btn-three {
+        width: 30%;
+    }
+}
+
+@media screen and (min-width: 600px) {
+    .MyMargin {
+        width: 100%;
+        height: 80px;
+    }
+
+    a {
+        font-size: 13px;
+    }
+
+    span {
+        font-size: 22px;
+    }
+
+    .btn-three {
+        width: 50%;
+    }
+}
+
+@media screen and (min-width: 900px) {
+    .MyMargin {
+        width: 100%;
+        height: 120px;
+    }
+
+    a {
+        font-size: 15px;
+    }
+
+    span {
+        font-size: 24px;
+    }
+
+    .btn-three {
+        width: 70%;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .MyMargin {
+        width: 100%;
+        height: 150px;
+    }
+
+    a {
+        font-size: 15px;
+    }
+
+    span {
+        font-size: 26px;
+    }
+
+    .btn-three {
+        width: 85%;
+    }
+}
+
+@media screen and (min-width: 1500px) {
+    .MyMargin {
+        width: 100%;
+        height: 200px;
+    }
+
+    a {
+        font-size: 16px;
+    }
+
+    span {
+        font-size: 28px;
+    }
+
+    .btn-three {
+        width: 100%;
+    }
+}
+
+span {
+    color: #893f81;
+}
+
+a {
+    z-index: 1;
+}
+
+a:hover {
+    color: white;
+}
+
+* {
+    text-decoration: none;
+}

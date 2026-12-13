@@ -1,0 +1,1 @@
+ALTER TABLE `notes` ADD `api_company_id` BIGINT NULL DEFAULT NULL AFTER `agri_id`;

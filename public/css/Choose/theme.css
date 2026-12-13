@@ -1,0 +1,155 @@
+
+.box-1 {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    line-height: 50px;
+    height: 50px;
+    text-align: center;
+    width: 250px;
+    cursor: pointer;
+}
+
+
+/* 
+========================
+      BUTTON THREE
+========================
+*/
+.btn-three a {
+    color: white;
+
+}
+
+.btn-three {
+    transition: all 0.5s;
+    font-size: 12px;
+
+    position: relative;
+    border-radius: 3px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin: 5px;
+    background-color: #106a9f;
+}
+
+.btn-three_disable a :hover {
+    color: red;
+}
+
+.btn-three_disable {
+    transition: all 0.5s;
+    position: relative;
+    border-radius: 3px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin: 5px;
+    background-color: #757575;
+}
+
+.btn-three::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+.btn-three:hover::before {
+    opacity: 0;
+    transform: scale(0.5, 0.5);
+}
+
+.btn-three::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.3s;
+    border: solid #106a9f;
+    transform: scale(1.2, 1.2);
+}
+
+.btn-three:hover::after {
+    opacity: 1;
+    transform: scale(1, 1);
+}
+
+/*
+========================
+      BUTTON TWO
+========================
+*/
+.btn-two a {
+    color: white;
+
+}
+
+.btn-two {
+    transition: all 0.5s;
+    position: relative;
+    border-radius: 3px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin: 5px;
+    background-color: #106a9f;
+}
+
+.btn-two_disable a :hover {
+    color: red;
+}
+
+.btn-two_disable {
+    transition: all 0.5s;
+    position: relative;
+    border-radius: 3px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin: 5px;
+    background-color: #757575;
+}
+
+.btn-two::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+.btn-two:hover::before {
+    opacity: 0;
+    transform: scale(0.5, 0.5);
+}
+
+.btn-two::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.3s;
+    border: solid #cb3737;
+    transform: scale(1.2, 1.2);
+}
+
+.btn-two:hover::after {
+    opacity: 1;
+    transform: scale(1, 1);
+}

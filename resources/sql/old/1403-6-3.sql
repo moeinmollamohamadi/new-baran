@@ -1,0 +1,1 @@
+ALTER TABLE `daily_average_etc_history` ADD `hole_id` BIGINT NULL DEFAULT NULL AFTER `piece_id`;

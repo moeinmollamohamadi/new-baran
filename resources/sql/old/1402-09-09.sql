@@ -1,0 +1,1 @@
+ALTER TABLE `holes` ADD `textual_content` TINYINT NULL DEFAULT '1' AFTER `havakav`;

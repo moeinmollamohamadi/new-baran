@@ -1,0 +1,252 @@
+/* Header 1 */
+
+.header1_div {
+    text-align: center;
+    height: 57px;
+    padding-top: 16px;
+    background: #3db833;
+    z-index: 1;
+}
+
+.header1_div span {
+    font-size: 25px;
+}
+
+/* Header 2*/
+.header2_row {
+    direction: rtl;
+}
+
+.header2_div {
+    padding-top: 25px;
+    height: 120px;
+    text-align: center;
+}
+
+
+@media only screen and (min-width: 600px) {
+    .header2_div span {
+        font-size: 14px
+    }
+
+    .img-responsive {
+        height: 90px;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    .header2_div span {
+        font-size: 20px
+    }
+
+    .img-responsive {
+        height: 100px;
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+    .header2_div span {
+        font-size: 22px
+    }
+
+    .img-responsive {
+        height: 110px;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+    .header2_div span {
+        font-size: 25px
+
+    }
+
+    .img-responsive {
+        height: 120px;
+    }
+}
+
+span {
+    text-shadow: 0.1px 0.1px #191919;
+}
+
+
+/*                 cart */
+.cart_row {
+    text-align: center;
+    direction: rtl;
+}
+
+.cart_barcode {
+    height: 310px;
+    padding-top: 45px;
+}
+
+.cart_input {
+    height: 310px;
+    padding-top: 45px;
+}
+
+.jumbotron {
+    padding-top: 4px;
+    padding-bottom: 10px;
+    margin: 8px;
+    text-align: right;
+    background-color: ghostwhite;
+    border-right: solid rgb(100, 139, 36);
+    border-bottom: solid rgb(100, 139, 36);
+}
+
+.hashtad_darsad {
+    width: 80%;
+}
+
+
+/*            Signature */
+.Signature_div {
+    height: 50px;
+}
+
+.Signature_row {
+    width: 100%;
+    height: 20px;
+    direction: rtl;
+    text-align: center;
+}
+
+.Signature_span {
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+@media only screen and (min-width: 100px) {
+    .Signature_span {
+        font-size: 14px;
+    }
+
+    .jumbotron {
+        font-size: 10px;
+    }
+}
+
+@media only screen and (min-width: 500px) {
+    .Signature_span {
+        font-size: 16px;
+    }
+
+    .jumbotron {
+        font-size: 12px;
+    }
+}
+
+@media only screen and (min-width: 700px) {
+    .Signature_span {
+        font-size: 16px;
+    }
+
+    .jumbotron {
+        font-size: 14px;
+    }
+}
+
+@media only screen and (min-width: 1000px) {
+    .Signature_span {
+        font-size: 18px;
+    }
+
+    .jumbotron {
+        font-size: 16px;
+    }
+}
+
+@media only screen and (min-width: 1500px) {
+    .Signature_span {
+        font-size: 20px;
+    }
+
+    .jumbotron {
+        font-size: 18px;
+    }
+}
+
+.footer {
+    color: white;
+    font-size: 22px;
+    text-align: right;
+    background-color: #3db833;
+    height: 80px;
+    padding-top: 17px;
+
+}
+
+.footer .col-lg-4 {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+
+.SmallOne {
+    color: black;
+    font-size: 18px;
+}
+
+@media only screen and (min-width: 500px) {
+    .SmallOne {
+        font-size: 11px;
+    }
+
+    .footer {
+        font-size: 14px;
+        height: 55px;
+        padding-top: 10px;
+    }
+}
+
+@media only screen and (min-width: 700px) {
+    .SmallOne {
+        font-size: 14px;
+    }
+
+    .footer {
+        font-size: 16px;
+        height: 62px;
+        padding-top: 13px;
+    }
+
+}
+
+@media only screen and (min-width: 1000px) {
+    .SmallOne {
+        font-size: 15px;
+    }
+
+    .footer {
+        font-size: 19px;
+        height: 70px;
+        padding-top: 14px;
+    }
+}
+
+@media only screen and (min-width: 1400px) {
+    .SmallOne {
+        font-size: 16px;
+    }
+
+    .footer {
+        font-size: 20px;
+        height: 75px;
+        padding-top: 16px;
+    }
+}
+
+@media only screen and (min-width: 1800px) {
+    .SmallOne {
+        font-size: 18px;
+    }
+
+    .footer {
+        font-size: 22px;
+        height: 80px;
+        padding-top: 17px;
+    }
+}

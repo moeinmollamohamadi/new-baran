@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Http\Livewire\Agricul;
+
+use App\Models\Invoice;
+use App\Models\InvoiceItem;
+use Livewire\Component;
+
+class ShowInvoicesPrint extends Component
+{
+    public $invoice;
+
+    public function mount(Invoice $invoice)
+    {
+        $this->invoice = $invoice;
+    }
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function render()
+    {
+        $items = InvoiceItem::query()
+            ->where('invoice_id', $this->invoice->id);
+
+
+        return view('livewire.agricul.show-invoices-print'
+            , [
+                'items' => $items->get(),
+            ])->layout('layouts.base');
+    }
+}

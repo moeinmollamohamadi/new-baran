@@ -1,0 +1,3 @@
+ALTER TABLE `holes`
+    ADD `uid` VARCHAR(200) NULL DEFAULT NULL AFTER `id`;
+

@@ -1,0 +1,210 @@
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    padding: 0px;
+    margin: 0;
+
+    background: #F5F0FF;
+    -webkit-font-smoothing: antialiased;
+}
+
+.flex {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+a.bttn {
+    -webkit-transition: 0.3s all ease;
+    transition: 0.3s ease all;
+}
+
+a.bttn:hover {
+    color: #f7ffe4;
+}
+
+a.bttn:focus {
+    color: #f7ffe4;
+}
+
+.bttn {
+    z-index: 1;
+    background-color: #f3f3f2;
+    text-transform: uppercase;
+    display: inline-block;
+    font-size: 16px;
+    float: right;
+    width: 100%;
+    border-radius: 2px;
+    text-align: right;
+}
+
+.bttn:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    opacity: 0;
+    content: '';
+    background-color: #6b8fa3;
+    z-index: -2;
+}
+
+.bttn:hover:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+.bttn:focus:before {
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+
+.nav li > a > .bttn:hover {
+    background-color: #72909d;
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+
+}
+
+/* Drop Down */
+a.bttnDrop {
+    -webkit-transition: 0.3s all ease;
+    transition: 0.3s ease all;
+}
+
+a.bttnDrop:hover {
+    color: #f7ffe4;
+}
+
+a.bttnDrop:focus {
+    color: #f7ffe4;
+}
+
+.bttnDrop {
+    z-index: 1;
+    background-color: #f3f3f2;
+    text-transform: uppercase;
+    display: inline-block;
+    font-size: 16px;
+    float: right;
+    width: 100%;
+    border-radius: 2px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.bttnDrop:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    opacity: 0;
+    content: '';
+    background-color: #2ECC40;
+    z-index: -2;
+}
+
+.bttnDrop:hover:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+.bttnDrop:focus:before {
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+
+.nav li > a > .bttnDrop:hover {
+    background-color: #72909d;
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+
+}
+
+/* Drop DownNot */
+a.bttnDropNot {
+    -webkit-transition: 0.3s all ease;
+    transition: 0.3s ease all;
+}
+
+a.bttnDropNot:hover {
+    color: #f7ffe4;
+}
+
+a.bttnDropNot:focus {
+    color: #f7ffe4;
+}
+
+.bttnDropNot {
+    z-index: 1;
+    background-color: #F2F2F3;
+    text-transform: uppercase;
+    display: inline-block;
+    font-size: 16px;
+    float: right;
+    width: 100%;
+    border-radius: 2px;
+    opacity: 0.7;
+    text-align: right;
+}
+
+.bttnDropNot:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    right: 50%;
+    bottom: 0;
+    opacity: 0;
+    content: '';
+    background-color: #90938f;
+    z-index: -2;
+}
+
+.bttnDropNot:hover:before {
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+.bttnDropNot:focus:before {
+    transition: 0.5s all ease;
+    left: 0;
+    right: 0;
+    opacity: 1;
+}
+
+
+.nav li > a > .bttnDropNot:hover {
+    background-color: #9b9a9d;
+    -webkit-transition: 0.5s all ease;
+    transition: 0.5s all ease;
+
+}
