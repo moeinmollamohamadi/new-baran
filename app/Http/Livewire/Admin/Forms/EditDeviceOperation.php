@@ -23,14 +23,14 @@ class EditDeviceOperation extends Component
 
     public function refresh()
     {
-        $this->sendCommandNoCheck('st1?-sf');
+        $this->sendCommandNoCheck('st1?*sf');
 
         $this->emitSelf('refresh_sent');
     }
 
     public function lastRefresh()
     {
-        $last = DeviceConfigHistory::query()->where('device_id', $this->device->id)->where('config', 'st1?-sf')->value('created_at');
+        $last = DeviceConfigHistory::query()->where('device_id', $this->device->id)->where('config', 'st1?*sf')->value('created_at');
 
         if (!$last) return 'هرگز';
 
@@ -55,7 +55,7 @@ class EditDeviceOperation extends Component
 
     public function reset_normal()
     {
-        $this->sendCommandNoCheck('rst!-sf');
+        $this->sendCommandNoCheck('rst!*sf');
 
         $this->emitSelf('reset_normal_sent');
     }
@@ -67,6 +67,10 @@ class EditDeviceOperation extends Component
         if (!$last) return 'هرگز';
 
         return verta($last)->formatJalaliDatetime();
+    }
+    public function render()
+    {
+        return view('livewire.admin.forms.edit-device-operation')->layout('layouts.tailwind-admin');
     }
 
     private function sendCommandNoCheck($command)

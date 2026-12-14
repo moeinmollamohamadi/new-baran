@@ -1,0 +1,1 @@
+ALTER TABLE `holes` ADD `get_api` TINYINT NOT NULL DEFAULT '0' COMMENT 'دریافت خودکار داده‌های هواشناسی ایستگاه از api' AFTER `weatherAi_data`;

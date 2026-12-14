@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\TelegramBot;
 use Hekmatinasser\Verta\Verta;
 use Carbon\Carbon;
 use \App\Http\Controllers\Api\PhoneSms;
+use \App\Http\Controllers\Api\ApiController;
 
 Route::get('test', function () {
 
@@ -240,93 +241,6 @@ Route::post('/telegram/pump-control', [TelegramBot::class, 'pumpControl']);
 Route::post('/telegram/irrigation/hole', [TelegramBot::class, 'Irrigation']);
 Route::post('/telegram/garden', [TelegramBot::class, 'Garden']);
 
-Route::get('/kavoshgaran/{key}/{start}/{end}/{hole_id}', function ($key,$start, $end, $hole_id) {
-    if (request('key', '') !== 'ps5a57h@ni589TTu3@vi4cr@uuiij@f77nrtsi@') abort(403, 'Wrong Api Key');
-    try {
-        // 🟢 تاریخ‌های شمسی ورودی کاربر → تبدیل به Carbon
-        $startCarbon = Carbon::instance(Verta::parse($start)->datetime());
-        $endCarbon   = Carbon::instance(Verta::parse($end)->datetime());
-
-        // 🟢 بررسی اختلاف ماه‌ها
-        $diffInMonths = $startCarbon->diffInMonths($endCarbon);
-        if ($diffInMonths > 1) {
-            return response()->json([
-                'valid'   => false,
-                'message' => '❌ فاصله تاریخ‌ها بیشتر از یک ماه است.'
-            ]);
-        }
-
-        // 🟢 گرفتن لیست دماها بین این بازه
-        $temps = \App\Models\HoleTemp::query()
-            ->where('hid', $hole_id)
-            ->orderBy('id')
-            ->select('temp', 'Date', 'Time')
-            ->whereDate('Date', '>=', $startCarbon->toDateString())
-            ->whereDate('Date', '<=', $endCarbon->toDateString())
-            ->get();
-        // 🟢 گرفتن لیست رطوبت ها بین این بازه
-        $rotobats = \App\Models\HoleRotobat::query()
-            ->where('hid', $hole_id)
-            ->orderBy('id')
-            ->select('rotobat', 'Date', 'Time')
-            ->whereDate('Date', '>=', $startCarbon->toDateString())
-            ->whereDate('Date', '<=', $endCarbon->toDateString())
-            ->get();
-        // 🟢 گرفتن لیست سرعت باد ها بین این بازه
-        $winds = \App\Models\HoleWind::query()
-            ->where('hid', $hole_id)
-            ->orderBy('id')
-            ->select('windspeed', 'Date', 'Time')
-            ->whereDate('Date', '>=', $startCarbon->toDateString())
-            ->whereDate('Date', '<=', $endCarbon->toDateString())
-            ->get();
-        $rains = \App\Models\HoleRain::query()
-                ->where('hole_id', $hole_id)
-                ->select('amount_rain', 'created_at')
-                ->where('start_rain', '>=', $startCarbon->format('Y-m-d H:i'))
-                ->where('end_rain', '<=', $endCarbon->format('Y-m-d H:i'))
-                ->get();
-            $wind_directions = HoleWindDirection::query()
-                ->orderBy('id')
-                ->select('value', 'created_at')
-                ->where('hole_id', $hole_id)
-                ->whereBetween('created_at',[$startCarbon->format('Y-m-d H:i'), $endCarbon->format('Y-m-d H:i')])
-                ->get();
-
-            $lights = DataLight::query()
-                ->orderBy('id')
-                ->select('value', 'created_at')
-                ->where('hole_id', $hole_id)
-                ->whereBetween('created_at',[$startCarbon->format('Y-m-d H:i'), $endCarbon->format('Y-m-d H:i')])
-                ->get();
-
-        $hole=\App\Models\Hole::query()->find($hole_id);
-
-        // 🟢 برگرداندن خروجی JSON
-        return response()->json([
-            'valid'      => true,
-            'message'    => '✅ فاصله تاریخ‌ها مجاز است.',
-            'hole_id'    => $hole_id,
-            'hole_name'    =>$hole? $hole->Name:'--',
-            'start_date' => $start,
-            'end_date'   => $end,
-            'diff_days'  => $startCarbon->diffInDays($endCarbon),
-            'temps'      => $temps,
-            'winds'      => $winds,
-            'wind_directions'      => $wind_directions,
-            'lights'      => $lights,
-            'rotobats'      => $rotobats,
-            'rains'      => $rains,
-        ]);
-
-    } catch (\Exception $e) {
-        return response()->json([
-            'valid'   => false,
-            'message' => '⚠️ لطفاً تاریخ شمسی معتبر وارد کنید. (فرمت: YYYY-MM-DD)',
-            'error'   => $e->getMessage()
-        ], 400);
-    }
-});
 
 // havakav
 Route::prefix('phone/v1/{key}')
@@ -418,4 +332,8 @@ Route::any('/startup/NTP', function () {
     $str = 't&d:' . now()->format('H:i:s') . '*' . \verta()->format('y/m/d') . '*sf';
     return $str;
 });
+
+Route::any('/weatherhole/{key}/{start}/{end}/{hole_id}',[ApiController::class,'ApiWeatherHole']);
+Route::any('/soilmoisture/{key}/{start}/{end}/{mobile}',[ApiController::class,'ApiSoilMoisture']);
+Route::any('/waterlevel/{key}/{start}/{end}/{mobile}',[ApiController::class,'ApiWaterLevel']);
 

@@ -8,6 +8,7 @@ class AbPieces extends Model
 {
     protected $guarded = [];
     protected $table = 'ab_pieces';
+    public $timestamps = false;
 
     public function piece()
     {

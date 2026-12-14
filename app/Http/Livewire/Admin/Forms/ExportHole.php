@@ -105,7 +105,152 @@ class ExportHole extends Component
 
         return Excel::download($deviceFullExport, $filename);
     }
+    public function DeleteTemp($id)
+    {
+        $temp = HoleTemp::query()->find($id);
 
+        if (!$temp) {
+            session()->flash('error', 'رکورد دما پیدا نشد.');
+            return;
+        }
+
+        $temp->delete();
+        $this->temps = HoleTemp::query()
+            ->where('hid', $this->hole->id)
+            ->orderBy('id')
+            ->select('temp', 'Date', 'Time', 'id')
+            ->whereDate('Date', '>=', $this->start_date)
+            ->whereDate('Date', '<=', $this->end_date)
+            ->get();
+
+        session()->flash('success', 'رکورد دما با موفقیت حذف شد.');
+    }
+
+    public function WindSpeed($id)
+    {
+        $wind = HoleWind::query()->find($id);
+
+        if (!$wind) {
+            session()->flash('error', 'رکورد سرعت باد پیدا نشد.');
+            return;
+        }
+
+        $wind->delete();
+
+        $this->wind = HoleWind::query()
+            ->orderBy('id')
+            ->where('hid', $this->hole->id)
+            ->select('windspeed', 'Date', 'Time', 'id')
+            ->whereDate('Date', '>=', $this->start_date)
+            ->whereDate('Date', '<=', $this->end_date)
+            ->get();
+
+        session()->flash('success', 'رکورد سرعت باد با موفقیت حذف شد.');
+    }
+
+    public function Rotobat($id)
+    {
+        $humidity = HoleRotobat::query()->find($id);
+
+        if (!$humidity) {
+            session()->flash('error', 'رکورد رطوبت پیدا نشد.');
+            return;
+        }
+
+        $humidity->delete();
+        $this->Humidity = HoleRotobat::query()
+            ->orderBy('id')
+            ->where('hid', $this->hole->id)
+            ->select('rotobat', 'Date', 'Time', 'id')
+            ->whereDate('Date', '>=', $this->start_date)
+            ->whereDate('Date', '<=', $this->end_date)
+            ->get();
+
+        session()->flash('success', 'رکورد رطوبت با موفقیت حذف شد.');
+    }
+
+    public function DeleteRain($id)
+    {
+        $rain = HoleRain::query()->find($id);
+
+        if (!$rain) {
+            session()->flash('error', 'رکورد بارش پیدا نشد.');
+            return;
+        }
+
+        $rain->delete();
+        $this->rain = HoleRain::query()
+            ->orderBy('id')
+            ->where('hole_id', $this->hole->id)
+            ->whereBetween('start_rain',[$this->start_date, $this->end_date])
+            ->groupby('amount_rain','start_rain','end_rain')
+            ->distinct()
+            ->get();
+
+        session()->flash('success', 'رکورد بارش با موفقیت حذف شد.');
+    }
+
+    public function DeleteWindDirection($id)
+    {
+        $windDirection = HoleWindDirection::query()->find($id);
+
+        if (!$windDirection) {
+            session()->flash('error', 'رکورد جهت باد پیدا نشد.');
+            return;
+        }
+
+        $windDirection->delete();
+
+        $this->wind_direction = HoleWindDirection::query()
+            ->orderBy('id')
+            ->where('hole_id', $this->hole->id)
+            ->whereBetween('created_at',[$this->start_date, $this->end_date])
+            ->distinct()
+            ->get();
+
+
+        session()->flash('success', 'رکورد جهت باد با موفقیت حذف شد.');
+    }
+
+    public function DeleteLight($id)
+    {
+        $light = DataLight::query()->find($id);
+
+        if (!$light) {
+            session()->flash('error', 'رکورد شدت نور پیدا نشد.');
+            return;
+        }
+
+        $light->delete();
+        $this->light = DataLight::query()
+            ->orderBy('id')
+            ->where('hole_id', $this->hole->id)
+            ->whereBetween('created_at',[$this->start_date, $this->end_date])
+            ->groupby('value','updated_at')
+            ->distinct()
+            ->get();
+        session()->flash('success', 'رکورد شدت نور با موفقیت حذف شد.');
+    }
+
+    public function DeletePressure($id)
+    {
+        $pressure = DataPressure::query()->find($id);
+
+        if (!$pressure) {
+            session()->flash('error', 'رکورد فشار هوا پیدا نشد.');
+            return;
+        }
+
+        $pressure->delete();
+        $this->pressure = DataPressure::query()
+            ->orderBy('id')
+            ->where('hole_id', $this->hole->id)
+            ->whereBetween('created_at',[$this->start_date, $this->end_date])
+            ->groupby('value','updated_at')
+            ->distinct()
+            ->get();
+        session()->flash('success', 'رکورد فشار هوا با موفقیت حذف شد.');
+    }
     public function print()
     {
         $this->validate();
@@ -113,7 +258,7 @@ class ExportHole extends Component
             $this->temps = HoleTemp::query()
                 ->where('hid', $this->hole->id)
                 ->orderBy('id')
-                ->select('temp', 'Date', 'Time')
+                ->select('temp', 'Date', 'Time', 'id')
                 ->whereDate('Date', '>=', $this->start_date)
                 ->whereDate('Date', '<=', $this->end_date)
                 ->get();
@@ -130,7 +275,7 @@ class ExportHole extends Component
             $this->wind = HoleWind::query()
                 ->orderBy('id')
                 ->where('hid', $this->hole->id)
-                ->select('windspeed', 'Date', 'Time')
+                ->select('windspeed', 'Date', 'Time', 'id')
                 ->whereDate('Date', '>=', $this->start_date)
                 ->whereDate('Date', '<=', $this->end_date)
                 ->get();
@@ -148,7 +293,7 @@ class ExportHole extends Component
             $this->Humidity = HoleRotobat::query()
                 ->orderBy('id')
                 ->where('hid', $this->hole->id)
-                ->select('rotobat', 'Date', 'Time')
+                ->select('rotobat', 'Date', 'Time', 'id')
                 ->whereDate('Date', '>=', $this->start_date)
                 ->whereDate('Date', '<=', $this->end_date)
                 ->get();

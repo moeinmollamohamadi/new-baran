@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class ab_histoty extends Model
 {
+    public $timestamps = false;
     protected $guarded = [];
     protected $table = 'ab_history';
 

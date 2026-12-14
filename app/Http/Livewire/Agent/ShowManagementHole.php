@@ -50,7 +50,7 @@ class ShowManagementHole extends Component
 
                 $hid=$control_pump->hole_id;
 
-                SendConfig::dispatch($mobile, 'r1on'.$control_pump->number.'*cp', $hid, 'new', auth()->id());
+                SendConfig::dispatch($mobile, 'r1on*'.$control_pump->number.'*cp', $hid, 'new', auth()->id());
                 session()->flash('success', 'دستور روشن کردن پمپ با موفقیت ارسال شد');
 
 
@@ -86,7 +86,7 @@ class ShowManagementHole extends Component
 
                 $hid=$control_pump->hole_id;
 
-                SendConfig::dispatch($mobile, 'r2on'.$control_pump->number.'*cp', $hid, 'new', auth()->id());
+                SendConfig::dispatch($mobile, 'r2on*'.$control_pump->number.'*cp', $hid, 'new', auth()->id());
 
                 session()->flash('success', 'دستور خاموش کردن پمپ با موفقیت ارسال شد');
 

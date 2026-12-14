@@ -147,7 +147,7 @@ class AddOwner extends Component
 
             NotificationService::informAdminAboutNewOwner($owner, $this->hole);
 
-            $this->redirect(route('nAdmin.add-piece', $owner));
+            $this->redirect(route('nAdmin.add-date-ab-owner', $owner));
         }else{
             session()->flash('error', 'حبه وارد شده بیش از حد مجاز میباشد.');
         }

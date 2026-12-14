@@ -65,7 +65,11 @@
         </button>
 
     </div>
-
+    @if (session()->has('api_status'))
+        <div class="my-2 p-3 text-center rounded bg-green-100 text-green-700">
+            {{ session('api_status') }}
+        </div>
+    @endif
     <div class="mt-1">
         <x-tailwind-list.list>
             <div class="lg:grid gap-1 grid-cols-1 w-full">
@@ -83,6 +87,8 @@
                                 <th class="p-2 font-bold text-center text-md text-white">سرعت باد</th>
                                 <th class="p-2 font-bold text-center text-md text-white">رطوبت</th>
                                 <th class="p-2 font-bold text-center text-md text-white">api</th>
+                                <th class="p-2 font-bold text-center text-md text-white">داده اتوماتیک</th>
+                                <th class="p-2 font-bold text-center text-md text-white">کانفیگ</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -138,32 +144,140 @@
 
                                     </td>
 
-                                    <td @if($temp) style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr " @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
+                                    <td @if($temp)
+                                        @if($temp->is_api)  style="background:rgba(157,110,237,0.58);border: 2px solid #610072; margin: 0px;direction: ltr "
+                                        @else style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr "
+                                        @endif
+                                        @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
                                         <p class="text-sm font-bold">{{$temp? $temp->temp.'c' : '--'}}</p>
                                         <p class="text-xs font-bold">{{$temp? verta($temp->Date)->format('Y/m/d').' '.verta($temp->Time)->format('H:i')	: '--' }}</p>
 
 
                                     </td>
-                                    <td @if($wind) style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr " @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
+                                    <td @if($wind)
+                                            @if($wind->is_api)  style="background:rgba(157,110,237,0.58);border: 2px solid #610072; margin: 0px;direction: ltr "
+                                        @else style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr "
+                                        @endif
+                                        @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
                                         <p class="text-sm font-bold">{{$wind? $wind->windspeed.'km/h'	: '--' }}</p>
                                         <p class="text-xs font-bold">{{$wind? verta($wind->Date)->format('Y/m/d').' '.verta($wind->Time)->format('H:i')	: '--' }}</p>
 
 
                                     </td>
-                                    <td @if($rotobat) style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr " @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
+                                    <td @if($rotobat)
+                                            @if($rotobat->is_api)  style="background:rgba(157,110,237,0.58);border: 2px solid #610072; margin: 0px;direction: ltr "
+                                        @else style="background:#DDF7E3;border: 2px solid #114232; margin: 0px;direction: ltr "
+                                        @endif
+                                        @else style="background:#F05454;border: 2px solid #421111; margin: 0px;direction: ltr " @endif  class="p-1 text-left">
                                         <p class="text-sm font-bold">{{$rotobat? $rotobat->rotobat.'%'	: '--' }}</p>
                                         <p class="text-xs font-bold">{{$rotobat? verta($rotobat->Date)->format('Y/m/d').' '.verta($rotobat->Time)->format('H:i')	: '--' }}</p>
 
                                     </td>
                                     <td style="background:#DDF7E3;border: 2px solid #114232; margin: 0px" class="p-1 text-center">
 
-                                        <a href="{{ route('nAdmin.add-data-api-hole',$hole) }}" class="px-2 mx-1 text-xs shadow cursor-pointer hover:bg-yellow-700 py-1 font-bold bg-yellow-500 text-yellow-200 rounded border border-yellow-600"
+                                        <a href="{{ route('nAdmin.add-data-api-hole',$hole) }}"
+                                           class="px-2 mx-1 text-xs shadow cursor-pointer hover:bg-blue-700 py-1 font-bold bg-blue-500 text-blue-200 rounded border border-blue-600"
                                         >
                                             دریافت
                                             داده
 
                                         </a>
 
+
+                                    </td>
+                                    <x-tailwind-modal.javascript-modal id="Active-Api-{{$hole->id}}" class="w-auto sm:w-1/2 lg:w-1/3 m-4">
+
+                                        <div class="bg-white rounded-xl p-1 border border-dashed w-full max-w-md mx-auto text-center space-y-5 relative">
+
+                                            {{-- دکمه بستن --}}
+                                            <div class="flex justify-start">
+                                                <button
+                                                        type="button"
+                                                        class="absolute p-2 top-3 left-3 text-gray-400 hover:text-gray-700 transition"
+                                                        @click="hideModal('Active-Api-{{$hole->id}}')">
+                                                    <svg class="w-5 h-5 hover:bg-red-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                              d="M6 18L18 6M6 6l12 12"/>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <div class="flex justify-center pt-1">
+                                                <div class="w-14 h-14 rounded-full {{ $hole->get_api == 1 ? 'bg-red-100' : 'bg-blue-100' }} flex items-center justify-center">
+                                                    <svg class="w-7 h-7 {{ $hole->get_api == 1 ? 'text-red-600' : 'text-blue-600' }}"
+                                                         fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                              d="M12 8v4m0 4h.01M5.07 19h13.86a2 2 0 001.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16a2 2 0 001.73 3z"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+
+                                            <div class="space-y-2">
+                                                <h3 class="text-lg font-bold text-gray-800">
+                                                    {{ $hole->get_api == 1 ? 'تأیید غیرفعال‌سازی' : 'تأیید فعال‌سازی' }}
+                                                </h3>
+
+                                                <p class="text-sm leading-7 text-gray-600">
+                                                    آیا از
+                                                    <span class="font-bold">
+                                                        {{ $hole->get_api == 1 ? 'غیرفعال‌سازی' : 'فعال‌سازی' }}
+                                                    </span>
+                                                    دریافت خودکار داده‌های هواشناسی ایستگاه
+                                                    <u class="font-bold">{{ $hole->Name }}</u>
+                                                    اطمینان دارید؟
+                                                </p>
+                                            </div>
+
+                                            <div class="flex items-center justify-center gap-5 pt-2">
+
+                                                <button
+                                                        type="button"
+                                                        class="px-5 py-2 rounded-lg text-sm text-gray-600 bg-gray-100 hover:bg-gray-200 transition"
+                                                        @click="hideModal('Active-Api-{{$hole->id}}')">
+                                                    انصراف
+                                                </button>
+
+                                                <button
+                                                        type="button"
+                                                        class="px-5 mr-2 py-2 rounded-lg text-sm text-white {{ $hole->get_api == 1 ? 'bg-red-600 hover:bg-red-700' : 'bg-blue-600 hover:bg-blue-700' }} transition"
+                                                        @click="hideModal('Active-Api-{{$hole->id}}')"
+                                                        wire:click="ActiveApi({{$hole}})">
+                                                    {{ $hole->get_api == 1 ? 'بله، غیرفعال شود' : 'بله، فعال شود' }}
+                                                </button>
+
+                                            </div>
+                                        </div>
+
+                                    </x-tailwind-modal.javascript-modal>
+                                    <td style="background:#DDF7E3;border: 2px solid #114232; margin: 0px" class="p-1 text-center">
+
+                                        @if($hole->get_api)
+                                            <button @click="showModal('Active-Api-{{$hole->id}}')"
+                                                    class="px-2 mx-1 text-xs shadow cursor-pointer hover:bg-yellow-700 py-1 font-bold bg-yellow-500 text-yellow-200 rounded border border-yellow-600">
+                                                غیرفعال‌سازی
+
+                                            </button>
+
+                                        @else
+                                            <button @click="showModal('Active-Api-{{$hole->id}}')"
+                                                    class="px-2 mx-1 text-xs shadow cursor-pointer hover:bg-green-700 py-1 font-bold bg-green-500 text-green-200 rounded border border-green-600">
+
+                                                فعال‌سازی
+
+                                            </button>
+                                        @endif
+
+                                    </td>
+                                    <td style="background:#DDF7E3;border: 2px solid #114232; margin: 0px" class="p-1 text-center">
+
+
+
+                                            <a  href="{{ route('nAdmin.edit-device-operation',$hole->device) }}"
+                                                    class="px-2 mx-1 text-xs shadow cursor-pointer hover:bg-gray-700 py-1 font-bold bg-gray-500 text-gray-200 rounded border border-gray-600">
+
+                                                کانفیگ
+
+                                            </a>
 
                                     </td>
 

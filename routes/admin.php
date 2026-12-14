@@ -761,7 +761,17 @@ Route::prefix('admin')
                     ->middleware('permissions:admin-add-data-api-hole')
                     ->name('add-data-api-hole');
 
+                Route::get('{owner}/owner/add/date/ab', \App\Http\Livewire\Admin\Forms\AddDateAbOwner::class)
+                    ->middleware('permissions:admin-add-owner')
+                    ->name('add-date-ab-owner');
 
+                Route::get('{owner}/owner/export/date/ab', \App\Http\Livewire\Admin\ShowExportDateWaterOwner::class)
+                    ->middleware('permissions:admin-add-owner')
+                    ->name('export-date-ab-owner');
+
+                Route::get('{device}/edit/device/operation', \App\Http\Livewire\Admin\Forms\EditDeviceOperation::class)
+                    ->middleware('permissions:admin-edit-devices')
+                    ->name('edit-device-operation');
 
             });
 

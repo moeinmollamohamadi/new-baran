@@ -28,6 +28,7 @@ use Exception;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Kavoshgaran\Frostbite\EmpiricalFrostbiteCalculator;
 use Kavoshgaran\Services\GrowLevelServicesService;
@@ -816,6 +817,113 @@ class Kernel extends ConsoleKernel
                 });
             })
             ->dailyAt('15:30')
+            ->runInBackground();
+    }
+
+    protected function SaveApiData(Schedule $schedule): void
+    {
+        $schedule
+            ->call(function () {
+
+                $now = now()->toDateTimeImmutable();
+
+                // زمان مربوط به یک ساعت قبل
+                $startTime = now()->subHour()->startOfHour();
+                $endTime = (clone $startTime)->addHour();
+
+                Hole::query()
+                    ->where('get_api',1)
+                    ->orderBy('id','desc')
+                    ->chunk(50, function ($holes) use ($now, $startTime, $endTime) {
+
+                        foreach ($holes as $hole) {
+
+                            // دریافت اطلاعات هواشناسی
+                            $data = $hole->ForecastPastHourly_weatherApi($now);
+
+                            if (!$data) {
+                                continue;
+                            }
+
+                            $date = $startTime->format('Y-m-d');
+                            $time = $startTime->format('H:i:s');
+
+                            $startHour = $startTime->format('H:i:s');
+                            $endHour = $endTime->format('H:i:s');
+
+                            DB::transaction(function () use (
+                                $hole,
+                                $data,
+                                $date,
+                                $time,
+                                $startHour,
+                                $endHour
+                            ) {
+
+                                $data = $data[0] ?? [];
+                                // ذخیره دما
+                                if (
+                                    isset($data['temp']) &&
+                                    !HoleTemp::where('hid', $hole->id)
+                                        ->whereDate('Date', $date)
+                                        ->whereTime('Time', '>=', $startHour)
+                                        ->whereTime('Time', '<', $endHour)
+                                        ->exists()
+                                ) {
+                                    HoleTemp::create([
+                                        'hid' => $hole->id,
+                                        'Dev_id' => $hole->Dev_Id,
+                                        'temp' => $data['temp'],
+                                        'Date' => $date,
+                                        'Time' => $time,
+                                        'is_api' => 1,
+                                    ]);
+                                }
+
+                                // ذخیره رطوبت
+                                if (
+                                    isset($data['humidity']) &&
+                                    !HoleRotobat::where('hid', $hole->id)
+                                        ->whereDate('Date', $date)
+                                        ->whereTime('Time', '>=', $startHour)
+                                        ->whereTime('Time', '<', $endHour)
+                                        ->exists()
+                                ) {
+                                    HoleRotobat::create([
+                                        'hid' => $hole->id,
+                                        'Dev_id' => $hole->Dev_Id,
+                                        'rotobat' => $data['humidity'],
+                                        'Date' => $date,
+                                        'Time' => $time,
+                                        'is_api' => 1,
+                                    ]);
+                                }
+
+                                // ذخیره سرعت باد
+                                if (
+                                    isset($data['wind_speed']) &&
+                                    !HoleWind::where('hid', $hole->id)
+                                        ->whereDate('Date', $date)
+                                        ->whereTime('Time', '>=', $startHour)
+                                        ->whereTime('Time', '<', $endHour)
+                                        ->exists()
+                                ) {
+                                    HoleWind::create([
+                                        'hid' => $hole->id,
+                                        'Dev_id' => $hole->Dev_Id,
+                                        'windspeed' => $data['wind_speed'],
+                                        'Date' => $date,
+                                        'Time' => $time,
+                                        'is_api' => 1,
+                                    ]);
+                                }
+                            });
+                        }
+                    });
+
+            })
+            ->hourly()
+            ->withoutOverlapping()
             ->runInBackground();
     }
 

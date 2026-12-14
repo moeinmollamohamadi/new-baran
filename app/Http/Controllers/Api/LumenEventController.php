@@ -601,7 +601,7 @@ class LumenEventController extends Controller
         $identifier = __METHOD__ . $hole['id'];
 
         try {
-            $this->oneTimeLimiter($identifier, self::HALF_A_DAY_CACHE_TTL, function () use ($hole, $started_at) {
+            $this->oneTimeLimiter($identifier, 86400, function () use ($hole, $started_at) {
 
                 event(new RainBeginDetected($hole['Dev_Id'],$hole['id'], new DateTimeImmutable($started_at)));
 

@@ -37,8 +37,9 @@ class SendPasswordSmsJob implements ShouldQueue
         $last = cache($cache_key, self::API_KAVENEGAR);
         $next = ($last == self::API_KAVENEGAR) ? self::API_MELIPAYAMAK : self::API_KAVENEGAR;
         cache([$cache_key => $next], self::ONE_HOUR_TTL);
+        Log::info(MeliPayamak::getCharge());
 
-        if ($last == self::API_KAVENEGAR && MeliPayamak::getCharge() > 250) {
+        if ($last == self::API_KAVENEGAR && MeliPayamak::getCharge() > 2) {
 
             $message = "رمز عبور شما: {$this->pass}";
 

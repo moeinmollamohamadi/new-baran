@@ -525,6 +525,25 @@ Hole extends Model
 
         return $data ?: $defultdata;
     }
+    public function ForecastPastHourly_weatherApi(DateTimeImmutable $dt)
+    {
+
+        $lat = $this->lat;
+        $lon = $this->lon;
+        $id = $this->id;
+
+        $cacheKey = "WeatherApi:ForecastPastHourly:$id:CacheValue$lat.$lon";
+
+        $defultdata=WeatherApi::filterDataByTimerange(null,'past_hourly');
+
+
+        $data= Cache::remember($cacheKey, 600, function () use ($id, $dt, $lat, $lon) {
+
+            return WeatherApi::ForecastPastHourly($id, $dt, $lat, $lon);
+        });
+
+        return $data ?: $defultdata;
+    }
     public function ForecastDaily_weatherApi(DateTimeImmutable $dt)
     {
         $lat = $this->lat;

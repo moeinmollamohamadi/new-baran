@@ -37,7 +37,21 @@ class WeatherApi extends Model
                 . "&current=temperature_2m,weathercode,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation,rain,showers,snowfall,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index"
                 . "&timezone=$timezone";
 
-        } elseif ($timerange === 'daily') {
+        }elseif ($timerange === 'past_hourly') {
+
+            $targetTime = Carbon::parse(now()->toDateTimeImmutable())
+                ->startOfHour()
+                ->subHour();
+
+            $hour = $targetTime->format('Y-m-d\TH:i');
+
+            return "$baseUrl?latitude=$lat&longitude=$lng"
+                . "&hourly=temperature_2m,weather_code,relative_humidity_2m,dew_point_2m,apparent_temperature,precipitation,rain,snowfall,cloud_cover,pressure_msl,surface_pressure,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index"
+                . "&start_hour=$hour"
+                . "&end_hour=$hour"
+                . "&timezone=auto";
+        }
+        elseif ($timerange === 'daily') {
             return "$baseUrl?latitude=$lat&longitude=$lng"
                 . "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum,windspeed_10m_max,weathercode"
                 . "&timezone=$timezone"
@@ -183,6 +197,56 @@ class WeatherApi extends Model
                 ]];
             }
         }
+        elseif ($timerange === 'past_hourly') {
+
+            if (isset($query->extra['time'])) {
+
+                $times = $query->extra['time'];
+
+                // اگر ساعت فعلی 11:30 باشد، زمان موردنظر 10:00 می‌شود
+                $targetTime = Carbon::now()
+                    ->startOfHour()
+                    ->subHour();
+
+                $filteredData = [];
+
+                foreach ($times as $index => $timeStr) {
+
+                    $time = Carbon::parse($timeStr);
+
+                    // فقط اطلاعات دقیق ساعت قبل
+                    if ($time->equalTo($targetTime)) {
+
+                        $filteredData[] = [
+                            'time'       => $timeStr,
+                            'temp'       => $query->extra['temperature_2m'][$index] ?? null,
+                            'wind_speed' => $query->extra['wind_speed_10m'][$index] ?? null,
+                            'cloud'      => $query->extra['cloud_cover'][$index] ?? null,
+                            'dewpoint'   => $query->extra['dew_point_2m'][$index] ?? null,
+                            'icon'       => $query->extra['weather_code'][$index] ?? null,
+                            'humidity'   => $query->extra['relative_humidity_2m'][$index] ?? null,
+                        ];
+
+                        break;
+                    }
+                }
+
+                return $filteredData;
+            }
+
+            return [];
+        }        else {
+
+            return [[
+                'temp'       => null,
+                'wind_speed' => null,
+                'time'       => null,
+                'cloud'      => null,
+                'dewpoint'   => null,
+                'icon'       => null,
+                'humidity'   => null,
+            ]];
+        }
 
     }
 
@@ -210,7 +274,8 @@ class WeatherApi extends Model
                 'icon'        => $api['weathercode'] ?? null, // اگر استفاده می‌کنی برای نمایش آیکون
                 'extra'       => $api ?? null, // ذخیره کل پاسخ
             ];
-        } elseif ($timerange === 'daily') {
+        }
+        elseif ($timerange === 'daily') {
             $data = [
                 'hole_id' => $id,
                 'location' => new Point($lat, $lng),
@@ -229,7 +294,8 @@ class WeatherApi extends Model
 
                 'extra' => $api ?? null,
             ];
-        } elseif ($timerange === 'today') {
+        }
+        elseif ($timerange === 'today') {
             $data = [
                 'hole_id' => $id,
                 'location' => new Point($lat, $lng),
@@ -248,7 +314,8 @@ class WeatherApi extends Model
 
                 'extra' => $api ?? null,
             ];
-        }  elseif ($timerange === 'hour') {
+        }
+        elseif ($timerange === 'hour') {
             // اینجا کل آرایه‌ها را ذخیره می‌کنیم و بعداً در فیلتر فقط ۲۴ ساعت بعد را جدا می‌کنیم
             $data = [
                 'hole_id'      => $id,
@@ -258,6 +325,16 @@ class WeatherApi extends Model
                 'updated_at'   => now(), // اختیاری: می‌تونی مثلاً اولین زمان hourly را بزاری
 
                 'extra'        => $api ?? null,
+            ];
+        }
+        elseif ($timerange === 'past_hourly') {
+            $data = [
+                'hole_id'    => $id,
+                'location'   => new Point($lat, $lng),
+                'timerange'  => 'past_hourly',
+                'created_at' => now(),
+                'updated_at' => now(),
+                'extra'      => $api ?? null,
             ];
         }
 
@@ -313,6 +390,15 @@ class WeatherApi extends Model
                 ->where('created_at', '<=', $dt->modify('+5 minute'))
                 ->orderBy('id','desc')->first();
 
+        }elseif ($timerange === 'past_hourly') {
+
+            $data = self::query()
+                ->where('timerange', 'past_hourly')
+                ->where('hole_id', $id)
+                ->where('created_at', '>=', $dt->modify('-1 hour'))
+                ->where('created_at', '<=', $dt->modify('+5 minute'))
+                ->orderBy('id', 'desc')
+                ->first();
         }
         return $data;
     }
@@ -368,6 +454,69 @@ class WeatherApi extends Model
         }
 
     }
+    public static function ForecastPastHourly($id, $dt, $lat, $lng)
+    {
+        // ابتدا بررسی می‌کنیم که اطلاعات این ایستگاه قبلاً ذخیره شده است یا خیر
+        $query = self::GetData($dt, $id, 'past_hourly');
+
+        if ($query) {
+            return self::filterDataByTimerange($query, 'past_hourly');
+        }
+
+        // مقدار پیش‌فرض در صورت نبود اطلاعات یا بروز خطا
+        $data = self::filterDataByTimerange(null, 'past_hourly');
+
+        // ساخت آدرس درخواست API
+        $url = self::buildApiUrl('past_hourly', $lat, $lng);
+
+        // بررسی معتبر بودن URL
+        if (!$url || !filter_var($url, FILTER_VALIDATE_URL)) {
+            return $data;
+        }
+
+        try {
+
+            // ارسال درخواست به Open-Meteo
+            $response = Http::timeout(10)
+                ->retry(2, 1000)
+                ->get($url);
+
+            // بررسی موفقیت درخواست
+            if (!$response->successful()) {
+                return $data;
+            }
+
+            $json = $response->json();
+
+
+            // اطلاعات ساعتی در کلید hourly قرار دارد
+            if (isset($json['hourly']) && is_array($json['hourly'])) {
+
+                $api = $json['hourly'];
+
+                // ذخیره اطلاعات دریافتی
+                $q = self::storeApiData(
+                    $api,
+                    'past_hourly',
+                    $id,
+                    $lat,
+                    $lng
+                );
+
+                // استخراج اطلاعات موردنیاز از داده ذخیره‌شده
+                if ($q) {
+                    $data = self::filterDataByTimerange($q, 'past_hourly');
+                }
+            }
+
+            return $data;
+
+        } catch (\Throwable $e) {
+
+            return $data;
+        }
+    }
+
     public static function ForecastDaily($id,$dt, $lat, $lng)
     {
 

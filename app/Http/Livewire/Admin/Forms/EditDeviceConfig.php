@@ -354,4 +354,9 @@ class EditDeviceConfig extends Component
 
         return false;
     }
+    public function render()
+    {
+        return view('livewire.admin.forms.edit-device-config')->layout('layouts.tailwind-admin');
+    }
+
 }

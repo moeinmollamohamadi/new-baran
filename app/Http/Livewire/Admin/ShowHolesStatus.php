@@ -41,6 +41,20 @@ class ShowHolesStatus extends Component
 
 
     }
+    public function ActiveApi(Hole $hole)
+    {
+
+        $hole->get_api = $hole->get_api == 1 ? 0 : 1;
+        $hole->save();
+
+        $status = $hole->get_api == 1 ? 'فعال' : 'غیرفعال';
+
+        session()->flash(
+            'api_status',
+            "دریافت خودکار اطلاعات برای ایستگاه {$hole->Name} {$status} شد."
+        );
+    }
+
 
     public function toggleActivation(Hole $hole)
     {

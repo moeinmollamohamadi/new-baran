@@ -369,28 +369,28 @@
                     }).addTo(map);
 
                     @php(
-<<<<<<< HEAD
-                           $task=null
-//                            \App\Models\TaskUser::query()
-//                                ->where('piece_id',$piece->id)
-//                                ->where('done_at',1)
-//                                ->where('user_id',\Kavoshgaran\Session\SessionManager::getOwnerId())
-//                                ->orderBy('do_date', 'desc')
-//                                ->first()
-=======
-                           $task_user= \App\Models\TaskUser::query()->first()
-                                ->where('user_id',\Kavoshgaran\Session\SessionManager::getOwnerId())
-                                ->first()
->>>>>>> 58e7926053881f9a879c236a47559c968961b201
-
-                             )
-                    @php($task= null )
-
-                    @if($task_user)
-                    @php($task= $task_user->GetTask($task_user->id))
-                    @endif
+                             $task=null
+  //                            \App\Models\TaskUser::query()
+  //                                ->where('piece_id',$piece->id)
+  //                                ->where('done_at',1)
+  //                                ->where('user_id',\Kavoshgaran\Session\SessionManager::getOwnerId())
+  //                                ->orderBy('do_date', 'desc')
+  //                                ->first()
 
 
+{{--                           $task_user= \App\Models\TaskUser::query()->first()--}}
+{{--                                ->where('user_id',\Kavoshgaran\Session\SessionManager::getOwnerId())--}}
+{{--                                ->first()--}}
+
+
+{{--                            )--}}
+{{--                --}}
+
+{{--                    @if($task_user)--}}
+{{--                    @php($task= $task_user->GetTask($task_user->id))--}}
+{{--                    @endif--}}
+
+            )
                     @if(isset($air))
                     var bolton = `
 
