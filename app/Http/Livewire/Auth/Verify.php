@@ -43,7 +43,6 @@ class Verify extends Component
             }
 
         } catch (Exception $e) {
-            dd($e.getMessage());
             return abort(500);
         }
 
@@ -77,6 +76,7 @@ class Verify extends Component
     {
         
         $this->validate();
+          dd("test");
 
         try {
 
