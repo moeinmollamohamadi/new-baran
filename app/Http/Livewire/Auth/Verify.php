@@ -75,8 +75,8 @@ class Verify extends Component
     public function verify()
     {
         
-        $this->validate();
-          dd("test");
+       // $this->validate();
+        dd("test")
 
         try {
 
