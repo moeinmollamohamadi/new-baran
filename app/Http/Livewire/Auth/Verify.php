@@ -77,7 +77,7 @@ class Verify extends Component
         $this->validate();
 
         try {
-
+dd("test");
             Authenticate::loginWithMobileAndPassword($this->mobile, $this->password);
 
             $this->redirect('switch');
