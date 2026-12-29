@@ -74,17 +74,11 @@ class Verify extends Component
 
    public function verify()
 {
-    dd([
-        'step' => 'شروع احراز هویت',
-        'mobile' => $this->mobile,
-        'user_id' => $this->user?->id,
-        'password_empty' => empty($this->password),
-        'password_length' => strlen($this->password),
-    ]);
-
-    $this->validate();
-
     try {
+
+        $this->validate();
+
+        dd('قبل از Authenticate');
 
         Authenticate::loginWithMobileAndPassword(
             $this->mobile,
@@ -93,11 +87,11 @@ class Verify extends Component
 
         dd('ورود موفق');
 
-    } catch (Exception $e) {
+    } catch (\Throwable $e) {
 
         dd([
-            'error_class' => get_class($e),
-            'error_message' => $e->getMessage(),
+            'class' => get_class($e),
+            'message' => $e->getMessage(),
             'file' => $e->getFile(),
             'line' => $e->getLine(),
         ]);
