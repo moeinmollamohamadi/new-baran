@@ -24,7 +24,7 @@ class Verify extends Component
     public function mount()
     {
         $this->mobile = en_num(request('mobile', ''));
-
+        dd("test");
         try {
             if (!Mobile::validate($this->mobile)) {
                 AlertManager::invalid_mobile();
@@ -77,7 +77,7 @@ class Verify extends Component
         $this->validate();
 
         try {
-dd("test");
+
             Authenticate::loginWithMobileAndPassword($this->mobile, $this->password);
 
             $this->redirect('switch');
