@@ -24,12 +24,7 @@ class Verify extends Component
     public function mount()
     {
         $this->mobile = en_num(request('mobile', ''));
-dd([
-        'step' => 'شروع mount',
-        'mobile' => $this->mobile,
-        'mobile_valid' => Mobile::validate($this->mobile),
-        'is_registered' => User::isRegistered($this->mobile),
-    ]);
+
         try {
             if (!Mobile::validate($this->mobile)) {
                 AlertManager::invalid_mobile();
@@ -37,6 +32,14 @@ dd([
             }
 
             $this->user = User::query()->where('mobile', $this->mobile)->first();
+            dd([
+    'step' => 'بررسی کاربر',
+    'mobile' => $this->mobile,
+    'user_found' => !is_null($this->user),
+    'user_id' => $this->user?->id,
+    'user_mobile' => $this->user?->mobile,
+    'user_status' => $this->user?->status,
+]);
 
             if (!$this->user && User::isRegistered($this->mobile)) {
                 $this->user = User::getOrCreateUserRecord($this->mobile);
@@ -46,18 +49,10 @@ dd([
                 AlertManager::mobile_is_not_registered();
                 $this->redirectRoute('login');
             }
-  dd([
-            'step' => 'پیدا کردن کاربر',
-            'user' => $this->user,
-        ]);
+
         } catch (Exception $e) {
             return abort(500);
         }
-         dd([
-            'error' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine(),
-        ]);
 
         return;
     }
