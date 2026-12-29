@@ -32,14 +32,6 @@ class Verify extends Component
             }
 
             $this->user = User::query()->where('mobile', $this->mobile)->first();
-            dd([
-    'step' => 'بررسی کاربر',
-    'mobile' => $this->mobile,
-    'user_found' => !is_null($this->user),
-    'user_id' => $this->user?->id,
-    'user_mobile' => $this->user?->mobile,
-    'user_status' => $this->user?->status,
-]);
 
             if (!$this->user && User::isRegistered($this->mobile)) {
                 $this->user = User::getOrCreateUserRecord($this->mobile);
@@ -80,33 +72,37 @@ class Verify extends Component
         }
     }
 
-    public function verify()
-    {
-        $this->validate();
+   public function verify()
+{
+    dd([
+        'step' => 'شروع احراز هویت',
+        'mobile' => $this->mobile,
+        'user_id' => $this->user?->id,
+        'password_empty' => empty($this->password),
+        'password_length' => strlen($this->password),
+    ]);
 
-        try {
+    $this->validate();
 
-            Authenticate::loginWithMobileAndPassword($this->mobile, $this->password);
+    try {
 
-            $this->redirect('switch');
+        Authenticate::loginWithMobileAndPassword(
+            $this->mobile,
+            $this->password
+        );
 
-        } catch (MobileNumberIsNotRegisteredException $e) {
+        dd('ورود موفق');
 
-            AlertManager::mobile_is_not_registered();
+    } catch (Exception $e) {
 
-        } catch (UserIsNotActiveException $e) {
-
-            AlertManager::user_is_not_active();
-
-        } catch (WrongPassException $e) {
-
-            event(new WrongPasswordEnteredEvent($this->user));
-
-            $this->password = '';
-
-            AlertManager::wrong_password();
-        }
+        dd([
+            'error_class' => get_class($e),
+            'error_message' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+        ]);
     }
+}
 
     public function render()
     {
