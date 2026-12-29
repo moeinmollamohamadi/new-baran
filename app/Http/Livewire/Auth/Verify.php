@@ -24,7 +24,12 @@ class Verify extends Component
     public function mount()
     {
         $this->mobile = en_num(request('mobile', ''));
-
+dd([
+        'step' => 'شروع mount',
+        'mobile' => $this->mobile,
+        'mobile_valid' => Mobile::validate($this->mobile),
+        'is_registered' => User::isRegistered($this->mobile),
+    ]);
         try {
             if (!Mobile::validate($this->mobile)) {
                 AlertManager::invalid_mobile();
@@ -41,10 +46,18 @@ class Verify extends Component
                 AlertManager::mobile_is_not_registered();
                 $this->redirectRoute('login');
             }
-
+  dd([
+            'step' => 'پیدا کردن کاربر',
+            'user' => $this->user,
+        ]);
         } catch (Exception $e) {
             return abort(500);
         }
+         dd([
+            'error' => $e->getMessage(),
+            'file' => $e->getFile(),
+            'line' => $e->getLine(),
+        ]);
 
         return;
     }
