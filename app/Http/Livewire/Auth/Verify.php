@@ -24,7 +24,7 @@ class Verify extends Component
     public function mount()
     {
         $this->mobile = en_num(request('mobile', ''));
-      
+
         try {
             if (!Mobile::validate($this->mobile)) {
                 AlertManager::invalid_mobile();
@@ -74,9 +74,7 @@ class Verify extends Component
 
     public function verify()
     {
-        
-       // $this->validate();
-        dd("test")
+        $this->validate();
 
         try {
 
