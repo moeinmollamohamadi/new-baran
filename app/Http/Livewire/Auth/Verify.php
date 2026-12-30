@@ -73,30 +73,32 @@ class Verify extends Component
     }
 
    public function verify()
-{
-    try {
-
+    {
         $this->validate();
 
-        dd('قبل از Authenticate');
+        try {
 
-        Authenticate::loginWithMobileAndPassword(
-            $this->mobile,
-            $this->password
-        );
+            Authenticate::loginWithMobileAndPassword($this->mobile, $this->password);
 
-        dd('ورود موفق');
+            $this->redirect('switch');
 
-    } catch (\Throwable $e) {
+        } catch (MobileNumberIsNotRegisteredException $e) {
 
-        dd([
-            'class' => get_class($e),
-            'message' => $e->getMessage(),
-            'file' => $e->getFile(),
-            'line' => $e->getLine(),
-        ]);
+            AlertManager::mobile_is_not_registered();
+
+        } catch (UserIsNotActiveException $e) {
+
+            AlertManager::user_is_not_active();
+
+        } catch (WrongPassException $e) {
+
+            event(new WrongPasswordEnteredEvent($this->user));
+
+            $this->password = '';
+
+            AlertManager::wrong_password();
+        }
     }
-}
 
     public function render()
     {
