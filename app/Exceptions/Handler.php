@@ -37,16 +37,16 @@ class Handler extends ExceptionHandler
         //
     }
 
-  public function render($request, Throwable $e)
-{
-    if (env('APP_DEBUG') === false) {
-        return response()->view('errors.503', [
-            'error' => $e
-        ], 503);
+    public function render($request, Throwable $e)
+    {
+        if (env('APP_DEBUG') == true)
+            return parent::render($request, $e);
+        elseif (env('APP_DEBUG') == false)
+            return view('errors.503', ['error' => $e]);
+        else
+            return parent::render($request, $e);
     }
 
-    return parent::render($request, $e);
-}
     protected function unauthenticated($request, AuthenticationException $exception)
     {
         if ($request->expectsJson()) {
