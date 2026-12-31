@@ -74,6 +74,13 @@ class Verify extends Component
 
    public function verify()
     {
+        {
+    dd('متد verify اجرا شد');
+
+    $this->validate();
+
+    // ادامه کد فعلی بدون تغییر
+}
         $this->validate();
 
         try {
