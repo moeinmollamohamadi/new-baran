@@ -9,8 +9,8 @@
 
                 <h3 class="text-2xl text-center"><b>ورود</b></h3>
 
-               <form
-    action="{{ url('/login-test') }}"
+                <form
+    action="{{ route('nAgent.dashboard') }}"
     method="GET"
     class="px-6 py-4 mb-4 bg-white rounded"
 >
