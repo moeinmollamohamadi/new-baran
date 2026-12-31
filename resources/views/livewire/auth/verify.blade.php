@@ -9,10 +9,11 @@
 
                 <h3 class="text-2xl text-center"><b>ورود</b></h3>
 
-                <form
-                        wire:submit.prevent="verify"
-                        class="px-6 py-4 mb-4 bg-white rounded"
-                >
+               <form
+    action="{{ url('/login-test') }}"
+    method="GET"
+    class="px-6 py-4 mb-4 bg-white rounded"
+>
 
                     @if(session()->has('custom_alert'))
                         @foreach(session('custom_alert') as $alert)
@@ -62,12 +63,12 @@
                         @endif
                     </div>
                     <div class="mb-2 mt-8 text-center">
-                        <button
-                                class="w-full px-4 py-2 font-bold text-white bg-blue-500 rounded-full hover:bg-blue-700 focus:outline-none focus:shadow-outline"
-                                type="submit"
-                        >
-                            ورود
-                        </button>
+                       <button
+    class="w-full px-4 py-2 font-bold text-white bg-blue-500 rounded-full"
+    type="submit"
+>
+    ورود
+</button>
                     </div>
 
                     <div class="text-center">
